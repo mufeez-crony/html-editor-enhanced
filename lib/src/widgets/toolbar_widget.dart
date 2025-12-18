@@ -34,6 +34,10 @@ class ToolbarWidget extends StatefulWidget {
 class ToolbarWidgetState extends State<ToolbarWidget> {
   /// List that controls which [ToggleButtons] are selected for
   /// bold/italic/underline/clear styles
+  static const defBgColor=Colors.transparent;
+
+
+
   List<bool> _fontSelected = List<bool>.filled(4, false);
 
   /// List that controls which [ToggleButtons] are selected for
@@ -77,7 +81,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
   Color _foreColorSelected = Colors.black;
 
   /// Sets the selected item for the background color dialog
-  Color _backColorSelected = Colors.yellow;
+  Color _backColorSelected = defBgColor;
 
   /// Sets the selected item for the list style dropdown
   String? _listStyleSelectedItem;
@@ -189,12 +193,26 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
     }
     if (colorList[1] != null && colorList[1]!.isNotEmpty) {
       setState(mounted, this.setState, () {
-        _backColorSelected =
-            Color(int.parse(colorList[1]!, radix: 16) + 0xFF000000);
+        late List<int> list;
+        try {
+          var rgb = colorList[1]!.replaceAll('rgb(', '').replaceAll(')', '');
+          var rgbList = rgb.split(', ');
+          list=[int.parse(rgbList[0]),
+            int.parse(rgbList[1]), int.parse(rgbList[2])];
+
+        }catch(ex){
+          var rgb = colorList[1]!.replaceAll('rgba(', '').replaceAll(')', '');
+          var rgbList = rgb.split(', ');
+          list=[int.parse(rgbList[0]),
+            int.parse(rgbList[1]), int.parse(rgbList[2])];
+        }finally{
+          _backColorSelected = Color.fromRGBO(list[0],
+              list[1], list[2], 1);
+        }
       });
     } else {
       setState(mounted, this.setState, () {
-        _backColorSelected = Colors.yellow;
+        _backColorSelected = defBgColor;
       });
     }
     //check the list style if it matches one of the predetermined styles and update the toolbar
@@ -1078,11 +1096,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             updateStatus) ??
                     true;
                 if (proceed) {
+         /*         var color=(defBgColor.toARGB32() & 0xFFFFFF)
+                      .toRadixString(16)
+                      .padLeft(6, '0')
+                      .toUpperCase();*/
+                  var color="initial";
                   widget.controller.execCommand('hiliteColor',
-                      argument: (Colors.yellow.toARGB32() & 0xFFFFFF)
-                          .toRadixString(16)
-                          .padLeft(6, '0')
-                          .toUpperCase());
+                      argument: color);
                   updateStatus(null);
                 }
               }
@@ -1165,7 +1185,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                   if (t.getIcons()[index].icon ==
                                       Icons.format_color_fill) {
                                     setState(mounted, this.setState, () {
-                                      _backColorSelected = Colors.yellow;
+                                      _backColorSelected = defBgColor;
                                     });
                                     widget.controller.execCommand(
                                         'removeFormat',

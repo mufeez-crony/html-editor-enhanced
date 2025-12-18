@@ -424,6 +424,11 @@ class _HtmlEditorWidgetWebState extends State<HtmlEditorWidget> {
             backColor = document.queryCommandValue('hiliteColor');
             fontName = document.queryCommandValue('fontName');
           }
+          
+          var color2 = document.queryCommandValue('backColor');
+          /*console.log('color 1: '+foreColor.toString());
+          console.log('color 2: '+color2.toString());*/
+          
           var message = {
             'view': "$createdViewId", 
             'type': "toDart: updateToolbar",
@@ -432,7 +437,7 @@ class _HtmlEditorWidgetWebState extends State<HtmlEditorWidget> {
             'fontSize': fontSize,
             'font': [isBold, isItalic, isUnderline],
             'miscFont': [isStrikethrough, isSuperscript, isSubscript],
-            'color': [foreColor, backColor],
+            'color': [foreColor, color2],
             'paragraph': [isUL, isOL],
             'listStyle': parentListType,
             'align': [isLeft, isCenter, isRight, isFull],
