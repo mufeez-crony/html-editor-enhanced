@@ -19,11 +19,12 @@ class FontSettingButtons extends Toolbar {
   final bool fontName;
   final bool fontSize;
   final bool fontSizeUnit;
+  final bool fontSizeCustom;
 
   const FontSettingButtons({
     this.fontName = true,
     this.fontSize = true,
-    this.fontSizeUnit = true,
+    this.fontSizeUnit = true,this.fontSizeCustom=false,
   });
 }
 

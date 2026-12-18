@@ -55,6 +55,8 @@ class HtmlEditorController extends unsupported.HtmlEditorController {
   set editorController(dynamic controller) =>
       _editorController = controller as InAppWebViewController?;
 
+  String? get viewId => null;
+
   /// A function to quickly call a document.execCommand function in a readable format
   @override
   void execCommand(String command, {String? argument}) {

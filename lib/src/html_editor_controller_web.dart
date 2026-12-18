@@ -50,6 +50,8 @@ class HtmlEditorController extends unsupported.HtmlEditorController {
   @override
   @internal
   set viewId(String? viewId) => _viewId = viewId;
+  
+  String? get viewId => _viewId;
 
   /// Gets the text from the editor and returns it as a [String].
   @override

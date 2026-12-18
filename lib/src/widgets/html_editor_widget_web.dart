@@ -228,9 +228,16 @@ class _HtmlEditorWidgetWebState extends State<HtmlEditorWidget> {
         console.log('done');
       
         function handleMessage(e) {
+
+          console.log("handleMessage event is: "+e.data.toString());
+
           if (e && e.data && e.data.includes("toIframe:")) {
             var data = JSON.parse(e.data);
+            console.log("handleMessage event data is: "+data.toString());
             if (data["view"].includes("$createdViewId")) {
+              if(data["type"].includes("setFontSize")){
+                setFontSize(data["size"]);
+              }
               if (data["type"].includes("getText")) {
                 var str = \$('#summernote-2').summernote('code');
                 window.parent.postMessage(JSON.stringify({"type": "toDart: getText", "text": str}), "*");
@@ -428,13 +435,17 @@ class _HtmlEditorWidgetWebState extends State<HtmlEditorWidget> {
           var color2 = document.queryCommandValue('backColor');
           /*console.log('color 1: '+foreColor.toString());
           console.log('color 2: '+color2.toString());*/
-          
+             
+          var style = \$('#summernote-2').summernote('currentStyle');
+          var actualFontSize = style['font-size'];
+
           var message = {
             'view': "$createdViewId", 
             'type': "toDart: updateToolbar",
             'style': parent,
             'fontName': fontName,
             'fontSize': fontSize,
+            'actualFontSize': actualFontSize,
             'font': [isBold, isItalic, isUnderline],
             'miscFont': [isStrikethrough, isSuperscript, isSubscript],
             'color': [foreColor, color2],
@@ -446,6 +457,16 @@ class _HtmlEditorWidgetWebState extends State<HtmlEditorWidget> {
           };
           window.parent.postMessage(JSON.stringify(message), "*");
         }
+
+function setFontSize(size) {
+  var px = Math.round(parseFloat(size));
+  if (!px || px < 1 || px > 400) return; // ignore invalid input
+
+  var editor = \$('#summernote-2');
+  editor.summernote('fontSize', px);
+  //document.querySelector('.note-editable').style.fontSize = '\${px}px'
+}
+        
         
         $jsCallbacks
       </script>
