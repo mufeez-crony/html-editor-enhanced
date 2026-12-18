@@ -4,23 +4,8 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="20efc40b-a563-4ab2-8c3a-77f43f1eb345" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/html-editor-enhanced.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Dart_SDK.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="20efc40b-a563-4ab2-8c3a-77f43f1eb345" name="Changes" comment="custom font size added">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/example/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/example/pubspec.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/src/html_editor_controller_mobile.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/src/html_editor_controller_mobile.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/src/html_editor_controller_web.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/src/html_editor_controller_web.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/src/widgets/html_editor_widget_web.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/src/widgets/html_editor_widget_web.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/src/widgets/toolbar_widget.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/src/widgets/toolbar_widget.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/utils/toolbar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/utils/toolbar.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,6 +73,19 @@
       <option name="presentableId" value="Default" />
       <updated>1766059716473</updated>
     </task>
+    <task id="LOCAL-00001" summary="custom font size added">
+      <option name="closed" value="true" />
+      <created>1797598890622</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797598890622</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="custom font size added" />
+    <option name="LAST_COMMIT_MESSAGE" value="custom font size added" />
   </component>
 </project>

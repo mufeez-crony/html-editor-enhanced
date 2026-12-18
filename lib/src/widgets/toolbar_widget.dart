@@ -263,9 +263,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
       var lineHeightDouble =
           double.tryParse(lineHeight.replaceAll('px', '')) ?? 16;
       var lineHeights = <double>[1, 1.2, 1.4, 1.5, 1.6, 1.8, 2, 3];
-      lineHeights = lineHeights
-          .map((e) => e * _actualFontSizeSelectedItem)
-          .toList();
+      lineHeights =
+          lineHeights.map((e) => e * _actualFontSizeSelectedItem).toList();
       if (lineHeights.contains(lineHeightDouble)) {
         setState(mounted, this.setState, () {
           _lineHeightSelectedItem =
@@ -368,9 +367,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
           isAlignRight: alignList[2] ?? false,
           isAlignJustify: alignList[3] ?? false,
           lineHeight: _lineHeightSelectedItem,
-          textDirection: textDir == 'rtl'
-              ? TextDirection.rtl
-              : TextDirection.ltr,
+          textDirection:
+              textDir == 'rtl' ? TextDirection.rtl : TextDirection.ltr,
         ),
       );
     }
@@ -469,9 +467,9 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                   } else {
                                     await widget.controller.editorController!
                                         .evaluateJavascript(
-                                          source:
-                                              "var height = \$('div.note-editable').outerHeight(true); window.flutter_inappwebview.callHandler('setHeight', height);",
-                                        );
+                                      source:
+                                          "var height = \$('div.note-editable').outerHeight(true); window.flutter_inappwebview.callHandler('setHeight', height);",
+                                    );
                                   }
                                 },
                               ),
@@ -502,9 +500,9 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 } else {
                                   await widget.controller.editorController!
                                       .evaluateJavascript(
-                                        source:
-                                            "var height = \$('div.note-editable').outerHeight(true); window.flutter_inappwebview.callHandler('setHeight', height);",
-                                      );
+                                    source:
+                                        "var height = \$('div.note-editable').outerHeight(true); window.flutter_inappwebview.callHandler('setHeight', height);",
+                                  );
                                 }
                               },
                             ),
@@ -538,14 +536,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
             decoration: !widget.htmlToolbarOptions.renderBorder
                 ? null
                 : widget.htmlToolbarOptions.dropdownBoxDecoration ??
-                      BoxDecoration(
-                        color: Theme.of(context).scaffoldBackgroundColor,
-                        border: Border.all(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurface.withValues(alpha: 0.12),
-                        ),
+                    BoxDecoration(
+                      color: Theme.of(context).scaffoldBackgroundColor,
+                      border: Border.all(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.12),
                       ),
+                    ),
             child: CustomDropdownButtonHideUnderline(
               child: CustomDropdownButton<String>(
                 elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -558,13 +556,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     widget.htmlToolbarOptions.dropdownBackgroundColor,
                 menuDirection:
                     widget.htmlToolbarOptions.dropdownMenuDirection ??
-                    (widget.htmlToolbarOptions.toolbarPosition ==
-                            ToolbarPosition.belowEditor
-                        ? DropdownMenuDirection.up
-                        : DropdownMenuDirection.down),
+                        (widget.htmlToolbarOptions.toolbarPosition ==
+                                ToolbarPosition.belowEditor
+                            ? DropdownMenuDirection.up
+                            : DropdownMenuDirection.down),
                 menuMaxHeight:
                     widget.htmlToolbarOptions.dropdownMenuMaxHeight ??
-                    MediaQuery.of(context).size.height / 3,
+                        MediaQuery.of(context).size.height / 3,
                 style: widget.htmlToolbarOptions.textStyle,
                 items: [
                   CustomDropdownMenuItem(
@@ -696,11 +694,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                   if (changed != null) {
                     var proceed =
                         await widget.htmlToolbarOptions.onDropdownChanged?.call(
-                          DropdownType.style,
-                          changed,
-                          updateSelectedItem,
-                        ) ??
-                        true;
+                              DropdownType.style,
+                              changed,
+                              updateSelectedItem,
+                            ) ??
+                            true;
                     if (proceed) {
                       widget.controller.execCommand(
                         'formatBlock',
@@ -724,14 +722,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               decoration: !widget.htmlToolbarOptions.renderBorder
                   ? null
                   : widget.htmlToolbarOptions.dropdownBoxDecoration ??
-                        BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.12),
-                          ),
+                      BoxDecoration(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        border: Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.12),
                         ),
+                      ),
               child: CustomDropdownButtonHideUnderline(
                 child: CustomDropdownButton<String>(
                   elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -744,13 +742,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       widget.htmlToolbarOptions.dropdownBackgroundColor,
                   menuDirection:
                       widget.htmlToolbarOptions.dropdownMenuDirection ??
-                      (widget.htmlToolbarOptions.toolbarPosition ==
-                              ToolbarPosition.belowEditor
-                          ? DropdownMenuDirection.up
-                          : DropdownMenuDirection.down),
+                          (widget.htmlToolbarOptions.toolbarPosition ==
+                                  ToolbarPosition.belowEditor
+                              ? DropdownMenuDirection.up
+                              : DropdownMenuDirection.down),
                   menuMaxHeight:
                       widget.htmlToolbarOptions.dropdownMenuMaxHeight ??
-                      MediaQuery.of(context).size.height / 3,
+                          MediaQuery.of(context).size.height / 3,
                   style: widget.htmlToolbarOptions.textStyle,
                   items: [
                     CustomDropdownMenuItem(
@@ -792,13 +790,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     }
 
                     if (changed != null) {
-                      var proceed =
-                          await widget.htmlToolbarOptions.onDropdownChanged
+                      var proceed = await widget
+                              .htmlToolbarOptions.onDropdownChanged
                               ?.call(
-                                DropdownType.fontName,
-                                changed,
-                                updateSelectedItem,
-                              ) ??
+                            DropdownType.fontName,
+                            changed,
+                            updateSelectedItem,
+                          ) ??
                           true;
                       if (proceed) {
                         widget.controller.execCommand(
@@ -822,14 +820,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               decoration: !widget.htmlToolbarOptions.renderBorder
                   ? null
                   : widget.htmlToolbarOptions.dropdownBoxDecoration ??
-                        BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.12),
-                          ),
+                      BoxDecoration(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        border: Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.12),
                         ),
+                      ),
               child: CustomDropdownButtonHideUnderline(
                 child: CustomDropdownButton<double>(
                   elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -842,13 +840,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       widget.htmlToolbarOptions.dropdownBackgroundColor,
                   menuDirection:
                       widget.htmlToolbarOptions.dropdownMenuDirection ??
-                      (widget.htmlToolbarOptions.toolbarPosition ==
-                              ToolbarPosition.belowEditor
-                          ? DropdownMenuDirection.up
-                          : DropdownMenuDirection.down),
+                          (widget.htmlToolbarOptions.toolbarPosition ==
+                                  ToolbarPosition.belowEditor
+                              ? DropdownMenuDirection.up
+                              : DropdownMenuDirection.down),
                   menuMaxHeight:
                       widget.htmlToolbarOptions.dropdownMenuMaxHeight ??
-                      MediaQuery.of(context).size.height / 3,
+                          MediaQuery.of(context).size.height / 3,
                   style: widget.htmlToolbarOptions.textStyle,
                   items: [
                     CustomDropdownMenuItem(
@@ -920,13 +918,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
 
                     if (changed != null) {
                       var intChanged = changed.toInt();
-                      var proceed =
-                          await widget.htmlToolbarOptions.onDropdownChanged
+                      var proceed = await widget
+                              .htmlToolbarOptions.onDropdownChanged
                               ?.call(
-                                DropdownType.fontSize,
-                                changed,
-                                updateSelectedItem,
-                              ) ??
+                            DropdownType.fontSize,
+                            changed,
+                            updateSelectedItem,
+                          ) ??
                           true;
                       if (proceed) {
                         switch (intChanged) {
@@ -975,14 +973,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               decoration: !widget.htmlToolbarOptions.renderBorder
                   ? null
                   : widget.htmlToolbarOptions.dropdownBoxDecoration ??
-                        BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.12),
-                          ),
+                      BoxDecoration(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        border: Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.12),
                         ),
+                      ),
               child: CustomDropdownButtonHideUnderline(
                 child: CustomDropdownButton<String>(
                   elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -995,13 +993,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       widget.htmlToolbarOptions.dropdownBackgroundColor,
                   menuDirection:
                       widget.htmlToolbarOptions.dropdownMenuDirection ??
-                      (widget.htmlToolbarOptions.toolbarPosition ==
-                              ToolbarPosition.belowEditor
-                          ? DropdownMenuDirection.up
-                          : DropdownMenuDirection.down),
+                          (widget.htmlToolbarOptions.toolbarPosition ==
+                                  ToolbarPosition.belowEditor
+                              ? DropdownMenuDirection.up
+                              : DropdownMenuDirection.down),
                   menuMaxHeight:
                       widget.htmlToolbarOptions.dropdownMenuMaxHeight ??
-                      MediaQuery.of(context).size.height / 3,
+                          MediaQuery.of(context).size.height / 3,
                   style: widget.htmlToolbarOptions.textStyle,
                   items: [
                     CustomDropdownMenuItem(
@@ -1024,13 +1022,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     }
 
                     if (changed != null) {
-                      var proceed =
-                          await widget.htmlToolbarOptions.onDropdownChanged
+                      var proceed = await widget
+                              .htmlToolbarOptions.onDropdownChanged
                               ?.call(
-                                DropdownType.fontSizeUnit,
-                                changed,
-                                updateSelectedItem,
-                              ) ??
+                            DropdownType.fontSizeUnit,
+                            changed,
+                            updateSelectedItem,
+                          ) ??
                           true;
                       if (proceed) {
                         updateSelectedItem(changed);
@@ -1050,11 +1048,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               child: TextField(
                 controller: fontCont,
                 onSubmitted: (val) {
-                  postMessage({
+                  postMessage(json.encode({
                     'type': 'toIframe: setFontSize',
                     'view': widget.controller.viewId,
                     'size': val,
-                  });
+                  }));
                   widget.controller.evaluateJavascriptWeb("refocusCaret");
                   /*                  html.window.parent!.postMessage(
                     json.encode({'type': 'toIframe: setFontSize',
@@ -1101,11 +1099,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_bold) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.bold,
-                        _fontSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.bold,
+                            _fontSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('bold');
                     updateStatus();
@@ -1114,11 +1112,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_italic) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.italic,
-                        _fontSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.italic,
+                            _fontSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('italic');
                     updateStatus();
@@ -1127,11 +1125,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_underline) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.underline,
-                        _fontSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.underline,
+                            _fontSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('underline');
                     updateStatus();
@@ -1140,11 +1138,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_clear) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.clearFormatting,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.clearFormatting,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('removeFormat');
                   }
@@ -1186,11 +1184,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons2()[index].icon == Icons.format_strikethrough) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.strikethrough,
-                        _miscFontSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.strikethrough,
+                            _miscFontSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('strikeThrough');
                     updateStatus();
@@ -1199,11 +1197,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons2()[index].icon == Icons.superscript) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.superscript,
-                        _miscFontSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.superscript,
+                            _miscFontSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('superscript');
                     updateStatus();
@@ -1212,11 +1210,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons2()[index].icon == Icons.subscript) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.subscript,
-                        _miscFontSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.subscript,
+                            _miscFontSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('subscript');
                     updateStatus();
@@ -1269,11 +1267,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons()[index].icon == Icons.format_color_text) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.foregroundColor,
-                        _colorSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.foregroundColor,
+                            _colorSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand(
                       'foreColor',
@@ -1288,11 +1286,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons()[index].icon == Icons.format_color_fill) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.highlightColor,
-                        _colorSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.highlightColor,
+                            _colorSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     /*         var color=(defBgColor.toARGB32() & 0xFFFFFF)
                       .toRadixString(16)
@@ -1311,20 +1309,20 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons()[index].icon == Icons.format_color_text) {
                   proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.foregroundColor,
-                        _colorSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.foregroundColor,
+                            _colorSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                 } else if (t.getIcons()[index].icon ==
                     Icons.format_color_fill) {
                   proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.highlightColor,
-                        _colorSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.highlightColor,
+                            _colorSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                 }
                 if (proceed) {
                   late Color newColor;
@@ -1362,8 +1360,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                             },
                             copyPasteBehavior:
                                 const ColorPickerCopyPasteBehavior(
-                                  parseShortHexCode: true,
-                                ),
+                              parseShortHexCode: true,
+                            ),
                             actionButtons: const ColorPickerActionButtons(
                               dialogActionButtons: true,
                             ),
@@ -1490,11 +1488,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons()[index].icon == Icons.format_list_bulleted) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.ul,
-                        _listSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.ul,
+                            _listSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('insertUnorderedList');
                     updateStatus();
@@ -1503,11 +1501,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons()[index].icon == Icons.format_list_numbered) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.ol,
-                        _listSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.ol,
+                            _listSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('insertOrderedList');
                     updateStatus();
@@ -1527,14 +1525,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               decoration: !widget.htmlToolbarOptions.renderBorder
                   ? null
                   : widget.htmlToolbarOptions.dropdownBoxDecoration ??
-                        BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.12),
-                          ),
+                      BoxDecoration(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        border: Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.12),
                         ),
+                      ),
               child: CustomDropdownButtonHideUnderline(
                 child: CustomDropdownButton<String>(
                   elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -1547,13 +1545,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       widget.htmlToolbarOptions.dropdownBackgroundColor,
                   menuDirection:
                       widget.htmlToolbarOptions.dropdownMenuDirection ??
-                      (widget.htmlToolbarOptions.toolbarPosition ==
-                              ToolbarPosition.belowEditor
-                          ? DropdownMenuDirection.up
-                          : DropdownMenuDirection.down),
+                          (widget.htmlToolbarOptions.toolbarPosition ==
+                                  ToolbarPosition.belowEditor
+                              ? DropdownMenuDirection.up
+                              : DropdownMenuDirection.down),
                   menuMaxHeight:
                       widget.htmlToolbarOptions.dropdownMenuMaxHeight ??
-                      MediaQuery.of(context).size.height / 3,
+                          MediaQuery.of(context).size.height / 3,
                   style: widget.htmlToolbarOptions.textStyle,
                   items: [
                     CustomDropdownMenuItem(
@@ -1601,13 +1599,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     }
 
                     if (changed != null) {
-                      var proceed =
-                          await widget.htmlToolbarOptions.onDropdownChanged
+                      var proceed = await widget
+                              .htmlToolbarOptions.onDropdownChanged
                               ?.call(
-                                DropdownType.listStyles,
-                                changed,
-                                updateSelectedItem,
-                              ) ??
+                            DropdownType.listStyles,
+                            changed,
+                            updateSelectedItem,
+                          ) ??
                           true;
                       if (proceed) {
                         if (kIsWeb) {
@@ -1615,13 +1613,12 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                         } else {
                           await widget.controller.editorController!
                               .evaluateJavascript(
-                                source:
-                                    '''
+                            source: '''
                                var \$focusNode = \$(window.getSelection().focusNode);
                                var \$parentList = \$focusNode.closest("div.note-editable ol, div.note-editable ul");
                                \$parentList.css("list-style-type", "$changed");
                             ''',
-                              );
+                          );
                         }
                         updateSelectedItem(changed);
                       }
@@ -1669,11 +1666,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_align_left) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.alignLeft,
-                        _alignSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.alignLeft,
+                            _alignSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('justifyLeft');
                     updateStatus();
@@ -1682,11 +1679,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_align_center) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.alignCenter,
-                        _alignSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.alignCenter,
+                            _alignSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('justifyCenter');
                     updateStatus();
@@ -1695,11 +1692,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_align_right) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.alignRight,
-                        _alignSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.alignRight,
+                            _alignSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('justifyRight');
                     updateStatus();
@@ -1708,11 +1705,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.format_align_justify) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.alignJustify,
-                        _alignSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.alignJustify,
+                            _alignSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('justifyFull');
                     updateStatus();
@@ -1749,11 +1746,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons2()[index].icon == Icons.format_indent_increase) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.increaseIndent,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.increaseIndent,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('indent');
                   }
@@ -1761,11 +1758,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons2()[index].icon == Icons.format_indent_decrease) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.decreaseIndent,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.decreaseIndent,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.execCommand('outdent');
                   }
@@ -1784,14 +1781,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               decoration: !widget.htmlToolbarOptions.renderBorder
                   ? null
                   : widget.htmlToolbarOptions.dropdownBoxDecoration ??
-                        BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.12),
-                          ),
+                      BoxDecoration(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        border: Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.12),
                         ),
+                      ),
               child: CustomDropdownButtonHideUnderline(
                 child: CustomDropdownButton<double>(
                   elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -1804,13 +1801,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       widget.htmlToolbarOptions.dropdownBackgroundColor,
                   menuDirection:
                       widget.htmlToolbarOptions.dropdownMenuDirection ??
-                      (widget.htmlToolbarOptions.toolbarPosition ==
-                              ToolbarPosition.belowEditor
-                          ? DropdownMenuDirection.up
-                          : DropdownMenuDirection.down),
+                          (widget.htmlToolbarOptions.toolbarPosition ==
+                                  ToolbarPosition.belowEditor
+                              ? DropdownMenuDirection.up
+                              : DropdownMenuDirection.down),
                   menuMaxHeight:
                       widget.htmlToolbarOptions.dropdownMenuMaxHeight ??
-                      MediaQuery.of(context).size.height / 3,
+                          MediaQuery.of(context).size.height / 3,
                   style: widget.htmlToolbarOptions.textStyle,
                   items: [
                     CustomDropdownMenuItem(
@@ -1857,13 +1854,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     }
 
                     if (changed != null) {
-                      var proceed =
-                          await widget.htmlToolbarOptions.onDropdownChanged
+                      var proceed = await widget
+                              .htmlToolbarOptions.onDropdownChanged
                               ?.call(
-                                DropdownType.lineHeight,
-                                changed,
-                                updateSelectedItem,
-                              ) ??
+                            DropdownType.lineHeight,
+                            changed,
+                            updateSelectedItem,
+                          ) ??
                           true;
                       if (proceed) {
                         if (kIsWeb) {
@@ -1873,9 +1870,9 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                         } else {
                           await widget.controller.editorController!
                               .evaluateJavascript(
-                                source:
-                                    "\$('#summernote-2').summernote('lineHeight', '$changed');",
-                              );
+                            source:
+                                "\$('#summernote-2').summernote('lineHeight', '$changed');",
+                          );
                         }
                         updateSelectedItem(changed);
                       }
@@ -1918,11 +1915,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
 
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      index == 0 ? ButtonType.ltr : ButtonType.rtl,
-                      _alignSelected[index],
-                      updateStatus,
-                    ) ??
-                    true;
+                          index == 0 ? ButtonType.ltr : ButtonType.rtl,
+                          _alignSelected[index],
+                          updateStatus,
+                        ) ??
+                        true;
                 if (proceed) {
                   if (kIsWeb) {
                     widget.controller.changeTextDirection(
@@ -1931,8 +1928,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                   } else {
                     await widget.controller.editorController!
                         .evaluateJavascript(
-                          source:
-                              """
+                      source: """
                   var s=document.getSelection();			
                   if(s==''){
                       document.execCommand("insertHTML", false, "<p dir='${index == 0 ? "ltr" : "rtl"}'></p>");
@@ -1940,7 +1936,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       document.execCommand("insertHTML", false, "<div dir='${index == 0 ? "ltr" : "rtl"}'>"+ document.getSelection()+"</div>");
                   }
                 """,
-                        );
+                    );
                   }
                   updateStatus();
                 }
@@ -1961,14 +1957,14 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               decoration: !widget.htmlToolbarOptions.renderBorder
                   ? null
                   : widget.htmlToolbarOptions.dropdownBoxDecoration ??
-                        BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.12),
-                          ),
+                      BoxDecoration(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        border: Border.all(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.12),
                         ),
+                      ),
               child: CustomDropdownButtonHideUnderline(
                 child: CustomDropdownButton<String>(
                   elevation: widget.htmlToolbarOptions.dropdownElevation,
@@ -1981,13 +1977,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       widget.htmlToolbarOptions.dropdownBackgroundColor,
                   menuDirection:
                       widget.htmlToolbarOptions.dropdownMenuDirection ??
-                      (widget.htmlToolbarOptions.toolbarPosition ==
-                              ToolbarPosition.belowEditor
-                          ? DropdownMenuDirection.up
-                          : DropdownMenuDirection.down),
+                          (widget.htmlToolbarOptions.toolbarPosition ==
+                                  ToolbarPosition.belowEditor
+                              ? DropdownMenuDirection.up
+                              : DropdownMenuDirection.down),
                   menuMaxHeight:
                       widget.htmlToolbarOptions.dropdownMenuMaxHeight ??
-                      MediaQuery.of(context).size.height / 3,
+                          MediaQuery.of(context).size.height / 3,
                   style: widget.htmlToolbarOptions.textStyle,
                   items: [
                     CustomDropdownMenuItem(
@@ -2011,13 +2007,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                   value: null,
                   onChanged: (String? changed) async {
                     if (changed != null) {
-                      var proceed =
-                          await widget.htmlToolbarOptions.onDropdownChanged
+                      var proceed = await widget
+                              .htmlToolbarOptions.onDropdownChanged
                               ?.call(
-                                DropdownType.caseConverter,
-                                changed,
-                                null,
-                              ) ??
+                            DropdownType.caseConverter,
+                            changed,
+                            null,
+                          ) ??
                           true;
                       if (proceed) {
                         if (kIsWeb) {
@@ -2025,8 +2021,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                         } else {
                           await widget.controller.editorController!
                               .evaluateJavascript(
-                                source:
-                                    """
+                            source: """
                           var selected = \$('#summernote-2').summernote('createRange');
                           if(selected.toString()){
                               var texto;
@@ -2054,7 +2049,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                               }
                           }
                         """,
-                              );
+                          );
                         }
                       }
                     }
@@ -2097,11 +2092,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               if (t.getIcons()[index].icon == Icons.link) {
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      ButtonType.link,
-                      null,
-                      null,
-                    ) ??
-                    true;
+                          ButtonType.link,
+                          null,
+                          null,
+                        ) ??
+                        true;
                 if (proceed) {
                   final text = TextEditingController();
                   final url = TextEditingController();
@@ -2116,143 +2111,140 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                         child: StatefulBuilder(
                           builder:
                               (BuildContext context, StateSetter setState) {
-                                return AlertDialog(
-                                  title: Text('Insert Link'),
-                                  scrollable: true,
-                                  content: Form(
-                                    key: formKey,
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Text to display',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
+                            return AlertDialog(
+                              title: Text('Insert Link'),
+                              scrollable: true,
+                              content: Form(
+                                key: formKey,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Text to display',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    SizedBox(height: 10),
+                                    TextField(
+                                      controller: text,
+                                      focusNode: textFocus,
+                                      textInputAction: TextInputAction.next,
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(),
+                                        hintText: 'Text',
+                                      ),
+                                      onSubmitted: (_) {
+                                        urlFocus.requestFocus();
+                                      },
+                                    ),
+                                    SizedBox(height: 20),
+                                    Text(
+                                      'URL',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    SizedBox(height: 10),
+                                    TextFormField(
+                                      controller: url,
+                                      focusNode: urlFocus,
+                                      textInputAction: TextInputAction.done,
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(),
+                                        hintText: 'URL',
+                                      ),
+                                      validator: (String? value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter a URL!';
+                                        }
+                                        return null;
+                                      },
+                                    ),
+                                    Row(
+                                      children: <Widget>[
+                                        SizedBox(
+                                          height: 48.0,
+                                          width: 24.0,
+                                          child: Checkbox(
+                                            value: openNewTab,
+                                            activeColor: Color(0xFF827250),
+                                            onChanged: (bool? value) {
+                                              setState(() {
+                                                openNewTab = value!;
+                                              });
+                                            },
                                           ),
                                         ),
-                                        SizedBox(height: 10),
-                                        TextField(
-                                          controller: text,
-                                          focusNode: textFocus,
-                                          textInputAction: TextInputAction.next,
-                                          decoration: InputDecoration(
-                                            border: OutlineInputBorder(),
-                                            hintText: 'Text',
-                                          ),
-                                          onSubmitted: (_) {
-                                            urlFocus.requestFocus();
-                                          },
-                                        ),
-                                        SizedBox(height: 20),
-                                        Text(
-                                          'URL',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        SizedBox(height: 10),
-                                        TextFormField(
-                                          controller: url,
-                                          focusNode: urlFocus,
-                                          textInputAction: TextInputAction.done,
-                                          decoration: InputDecoration(
-                                            border: OutlineInputBorder(),
-                                            hintText: 'URL',
-                                          ),
-                                          validator: (String? value) {
-                                            if (value == null ||
-                                                value.isEmpty) {
-                                              return 'Please enter a URL!';
-                                            }
-                                            return null;
-                                          },
-                                        ),
-                                        Row(
-                                          children: <Widget>[
-                                            SizedBox(
-                                              height: 48.0,
-                                              width: 24.0,
-                                              child: Checkbox(
-                                                value: openNewTab,
-                                                activeColor: Color(0xFF827250),
-                                                onChanged: (bool? value) {
-                                                  setState(() {
-                                                    openNewTab = value!;
-                                                  });
-                                                },
-                                              ),
+                                        ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: Theme.of(
+                                              context,
+                                            ).dialogTheme.backgroundColor,
+                                            padding: EdgeInsets.only(
+                                              left: 5,
+                                              right: 5,
                                             ),
-                                            ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                backgroundColor: Theme.of(
-                                                  context,
-                                                ).dialogTheme.backgroundColor,
-                                                padding: EdgeInsets.only(
-                                                  left: 5,
-                                                  right: 5,
-                                                ),
-                                                elevation: 0.0,
-                                              ),
-                                              onPressed: () {
-                                                setState(() {
-                                                  openNewTab = !openNewTab;
-                                                });
-                                              },
-                                              child: Text(
-                                                'Open in new window',
-                                                style: TextStyle(
-                                                  color: Theme.of(
-                                                    context,
-                                                  ).textTheme.bodySmall?.color,
-                                                ),
-                                              ),
+                                            elevation: 0.0,
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              openNewTab = !openNewTab;
+                                            });
+                                          },
+                                          child: Text(
+                                            'Open in new window',
+                                            style: TextStyle(
+                                              color: Theme.of(
+                                                context,
+                                              ).textTheme.bodySmall?.color,
                                             ),
-                                          ],
+                                          ),
                                         ),
                                       ],
                                     ),
-                                  ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.of(context).pop();
-                                      },
-                                      child: Text('Cancel'),
-                                    ),
-                                    TextButton(
-                                      onPressed: () async {
-                                        if (formKey.currentState!.validate()) {
-                                          var proceed =
-                                              await widget
-                                                  .htmlToolbarOptions
-                                                  .linkInsertInterceptor
-                                                  ?.call(
-                                                    text.text.isEmpty
-                                                        ? url.text
-                                                        : text.text,
-                                                    url.text,
-                                                    openNewTab,
-                                                  ) ??
-                                              true;
-                                          if (proceed) {
-                                            widget.controller.insertLink(
-                                              text.text.isEmpty
-                                                  ? url.text
-                                                  : text.text,
-                                              url.text,
-                                              openNewTab,
-                                            );
-                                          }
-                                          Navigator.of(context).pop();
-                                        }
-                                      },
-                                      child: Text('OK'),
-                                    ),
                                   ],
-                                );
-                              },
+                                ),
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: Text('Cancel'),
+                                ),
+                                TextButton(
+                                  onPressed: () async {
+                                    if (formKey.currentState!.validate()) {
+                                      var proceed = await widget
+                                              .htmlToolbarOptions
+                                              .linkInsertInterceptor
+                                              ?.call(
+                                            text.text.isEmpty
+                                                ? url.text
+                                                : text.text,
+                                            url.text,
+                                            openNewTab,
+                                          ) ??
+                                          true;
+                                      if (proceed) {
+                                        widget.controller.insertLink(
+                                          text.text.isEmpty
+                                              ? url.text
+                                              : text.text,
+                                          url.text,
+                                          openNewTab,
+                                        );
+                                      }
+                                      Navigator.of(context).pop();
+                                    }
+                                  },
+                                  child: Text('OK'),
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       );
                     },
@@ -2262,11 +2254,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               if (t.getIcons()[index].icon == Icons.image_outlined) {
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      ButtonType.picture,
-                      null,
-                      null,
-                    ) ??
-                    true;
+                          ButtonType.picture,
+                          null,
+                          null,
+                        ) ??
+                        true;
                 if (proceed) {
                   final filename = TextEditingController();
                   final url = TextEditingController();
@@ -2278,7 +2270,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     builder: (BuildContext context) {
                       return PointerInterceptor(
                         child: StatefulBuilder(
-                          builder: (BuildContext context, StateSetter setState) {
+                          builder:
+                              (BuildContext context, StateSetter setState) {
                             return AlertDialog(
                               title: Text('Insert Image'),
                               scrollable: true,
@@ -2287,8 +2280,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   if (widget
-                                      .htmlToolbarOptions
-                                      .allowImagePicking)
+                                      .htmlToolbarOptions.allowImagePicking)
                                     Text(
                                       'Select from files',
                                       style: TextStyle(
@@ -2296,12 +2288,10 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       ),
                                     ),
                                   if (widget
-                                      .htmlToolbarOptions
-                                      .allowImagePicking)
+                                      .htmlToolbarOptions.allowImagePicking)
                                     SizedBox(height: 10),
                                   if (widget
-                                      .htmlToolbarOptions
-                                      .allowImagePicking)
+                                      .htmlToolbarOptions.allowImagePicking)
                                     TextFormField(
                                       controller: filename,
                                       readOnly: true,
@@ -2320,12 +2310,12 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                           onPressed: () async {
                                             result = await FilePicker.platform
                                                 .pickFiles(
-                                                  type: FileType.image,
-                                                  withData: true,
-                                                  allowedExtensions: widget
-                                                      .htmlToolbarOptions
-                                                      .imageExtensions,
-                                                );
+                                              type: FileType.image,
+                                              withData: true,
+                                              allowedExtensions: widget
+                                                  .htmlToolbarOptions
+                                                  .imageExtensions,
+                                            );
                                             if (result?.files.single.name !=
                                                 null) {
                                               setState(() {
@@ -2360,12 +2350,10 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       ),
                                     ),
                                   if (widget
-                                      .htmlToolbarOptions
-                                      .allowImagePicking)
+                                      .htmlToolbarOptions.allowImagePicking)
                                     SizedBox(height: 20),
                                   if (widget
-                                      .htmlToolbarOptions
-                                      .allowImagePicking)
+                                      .htmlToolbarOptions.allowImagePicking)
                                     Text(
                                       'URL',
                                       style: TextStyle(
@@ -2373,8 +2361,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       ),
                                     ),
                                   if (widget
-                                      .htmlToolbarOptions
-                                      .allowImagePicking)
+                                      .htmlToolbarOptions.allowImagePicking)
                                     SizedBox(height: 10),
                                   TextField(
                                     controller: url,
@@ -2401,8 +2388,7 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     if (filename.text.isEmpty &&
                                         url.text.isEmpty) {
                                       setState(() {
-                                        validateFailed =
-                                            widget
+                                        validateFailed = widget
                                                 .htmlToolbarOptions
                                                 .allowImagePicking
                                             ? 'Please either choose an image or enter an image URL!'
@@ -2419,14 +2405,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       var base64Data = base64.encode(
                                         result!.files.single.bytes!,
                                       );
-                                      var proceed =
-                                          await widget
+                                      var proceed = await widget
                                               .htmlToolbarOptions
                                               .mediaUploadInterceptor
                                               ?.call(
-                                                result!.files.single,
-                                                InsertFileType.image,
-                                              ) ??
+                                            result!.files.single,
+                                            InsertFileType.image,
+                                          ) ??
                                           true;
                                       if (proceed) {
                                         widget.controller.insertHtml(
@@ -2436,14 +2421,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       }
                                       Navigator.of(context).pop();
                                     } else {
-                                      var proceed =
-                                          await widget
+                                      var proceed = await widget
                                               .htmlToolbarOptions
                                               .mediaLinkInsertInterceptor
                                               ?.call(
-                                                url.text,
-                                                InsertFileType.image,
-                                              ) ??
+                                            url.text,
+                                            InsertFileType.image,
+                                          ) ??
                                           true;
                                       if (proceed) {
                                         widget.controller.insertNetworkImage(
@@ -2467,11 +2451,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               if (t.getIcons()[index].icon == Icons.audiotrack_outlined) {
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      ButtonType.audio,
-                      null,
-                      null,
-                    ) ??
-                    true;
+                          ButtonType.audio,
+                          null,
+                          null,
+                        ) ??
+                        true;
                 if (proceed) {
                   final filename = TextEditingController();
                   final url = TextEditingController();
@@ -2483,7 +2467,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     builder: (BuildContext context) {
                       return PointerInterceptor(
                         child: StatefulBuilder(
-                          builder: (BuildContext context, StateSetter setState) {
+                          builder:
+                              (BuildContext context, StateSetter setState) {
                             return AlertDialog(
                               title: Text('Insert Audio'),
                               scrollable: true,
@@ -2516,12 +2501,12 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                         onPressed: () async {
                                           result = await FilePicker.platform
                                               .pickFiles(
-                                                type: FileType.audio,
-                                                withData: true,
-                                                allowedExtensions: widget
-                                                    .htmlToolbarOptions
-                                                    .audioExtensions,
-                                              );
+                                            type: FileType.audio,
+                                            withData: true,
+                                            allowedExtensions: widget
+                                                .htmlToolbarOptions
+                                                .audioExtensions,
+                                          );
                                           if (result?.files.single.name !=
                                               null) {
                                             setState(() {
@@ -2602,14 +2587,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       var base64Data = base64.encode(
                                         result!.files.single.bytes!,
                                       );
-                                      var proceed =
-                                          await widget
+                                      var proceed = await widget
                                               .htmlToolbarOptions
                                               .mediaUploadInterceptor
                                               ?.call(
-                                                result!.files.single,
-                                                InsertFileType.audio,
-                                              ) ??
+                                            result!.files.single,
+                                            InsertFileType.audio,
+                                          ) ??
                                           true;
                                       if (proceed) {
                                         widget.controller.insertHtml(
@@ -2618,14 +2602,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       }
                                       Navigator.of(context).pop();
                                     } else {
-                                      var proceed =
-                                          await widget
+                                      var proceed = await widget
                                               .htmlToolbarOptions
                                               .mediaLinkInsertInterceptor
                                               ?.call(
-                                                url.text,
-                                                InsertFileType.audio,
-                                              ) ??
+                                            url.text,
+                                            InsertFileType.audio,
+                                          ) ??
                                           true;
                                       if (proceed) {
                                         widget.controller.insertHtml(
@@ -2649,11 +2632,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               if (t.getIcons()[index].icon == Icons.videocam_outlined) {
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      ButtonType.video,
-                      null,
-                      null,
-                    ) ??
-                    true;
+                          ButtonType.video,
+                          null,
+                          null,
+                        ) ??
+                        true;
                 if (proceed) {
                   final filename = TextEditingController();
                   final url = TextEditingController();
@@ -2665,7 +2648,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     builder: (BuildContext context) {
                       return PointerInterceptor(
                         child: StatefulBuilder(
-                          builder: (BuildContext context, StateSetter setState) {
+                          builder:
+                              (BuildContext context, StateSetter setState) {
                             return AlertDialog(
                               title: Text('Insert Video'),
                               scrollable: true,
@@ -2698,12 +2682,12 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                         onPressed: () async {
                                           result = await FilePicker.platform
                                               .pickFiles(
-                                                type: FileType.video,
-                                                withData: true,
-                                                allowedExtensions: widget
-                                                    .htmlToolbarOptions
-                                                    .videoExtensions,
-                                              );
+                                            type: FileType.video,
+                                            withData: true,
+                                            allowedExtensions: widget
+                                                .htmlToolbarOptions
+                                                .videoExtensions,
+                                          );
                                           if (result?.files.single.name !=
                                               null) {
                                             setState(() {
@@ -2784,14 +2768,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       var base64Data = base64.encode(
                                         result!.files.single.bytes!,
                                       );
-                                      var proceed =
-                                          await widget
+                                      var proceed = await widget
                                               .htmlToolbarOptions
                                               .mediaUploadInterceptor
                                               ?.call(
-                                                result!.files.single,
-                                                InsertFileType.video,
-                                              ) ??
+                                            result!.files.single,
+                                            InsertFileType.video,
+                                          ) ??
                                           true;
                                       if (proceed) {
                                         widget.controller.insertHtml(
@@ -2800,14 +2783,13 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                       }
                                       Navigator.of(context).pop();
                                     } else {
-                                      var proceed =
-                                          await widget
+                                      var proceed = await widget
                                               .htmlToolbarOptions
                                               .mediaLinkInsertInterceptor
                                               ?.call(
-                                                url.text,
-                                                InsertFileType.video,
-                                              ) ??
+                                            url.text,
+                                            InsertFileType.video,
+                                          ) ??
                                           true;
                                       if (proceed) {
                                         widget.controller.insertHtml(
@@ -2831,11 +2813,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               if (t.getIcons()[index].icon == Icons.attach_file) {
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      ButtonType.otherFile,
-                      null,
-                      null,
-                    ) ??
-                    true;
+                          ButtonType.otherFile,
+                          null,
+                          null,
+                        ) ??
+                        true;
                 if (proceed) {
                   final filename = TextEditingController();
                   final url = TextEditingController();
@@ -2847,7 +2829,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     builder: (BuildContext context) {
                       return PointerInterceptor(
                         child: StatefulBuilder(
-                          builder: (BuildContext context, StateSetter setState) {
+                          builder:
+                              (BuildContext context, StateSetter setState) {
                             return AlertDialog(
                               title: Text('Insert File'),
                               scrollable: true,
@@ -2880,12 +2863,12 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                         onPressed: () async {
                                           result = await FilePicker.platform
                                               .pickFiles(
-                                                type: FileType.any,
-                                                withData: true,
-                                                allowedExtensions: widget
-                                                    .htmlToolbarOptions
-                                                    .otherFileExtensions,
-                                              );
+                                            type: FileType.any,
+                                            withData: true,
+                                            allowedExtensions: widget
+                                                .htmlToolbarOptions
+                                                .otherFileExtensions,
+                                          );
                                           if (result?.files.single.name !=
                                               null) {
                                             setState(() {
@@ -2964,13 +2947,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     } else if (filename.text.isNotEmpty &&
                                         result?.files.single.bytes != null) {
                                       widget
-                                          .htmlToolbarOptions
-                                          .onOtherFileUpload
+                                          .htmlToolbarOptions.onOtherFileUpload
                                           ?.call(result!.files.single);
                                       Navigator.of(context).pop();
                                     } else {
-                                      widget
-                                          .htmlToolbarOptions
+                                      widget.htmlToolbarOptions
                                           .onOtherFileLinkInsert
                                           ?.call(url.text);
                                       Navigator.of(context).pop();
@@ -2990,11 +2971,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               if (t.getIcons()[index].icon == Icons.table_chart_outlined) {
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      ButtonType.table,
-                      null,
-                      null,
-                    ) ??
-                    true;
+                          ButtonType.table,
+                          null,
+                          null,
+                        ) ??
+                        true;
                 if (proceed) {
                   var currentRows = 1;
                   var currentCols = 1;
@@ -3003,7 +2984,8 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                     builder: (BuildContext context) {
                       return PointerInterceptor(
                         child: StatefulBuilder(
-                          builder: (BuildContext context, StateSetter setState) {
+                          builder:
+                              (BuildContext context, StateSetter setState) {
                             return AlertDialog(
                               title: Text('Insert Table'),
                               scrollable: true,
@@ -3045,9 +3027,9 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                                     } else {
                                       await widget.controller.editorController!
                                           .evaluateJavascript(
-                                            source:
-                                                "\$('#summernote-2').summernote('insertTable', '${currentRows}x$currentCols');",
-                                          );
+                                        source:
+                                            "\$('#summernote-2').summernote('insertTable', '${currentRows}x$currentCols');",
+                                      );
                                     }
                                     Navigator.of(context).pop();
                                   },
@@ -3065,11 +3047,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
               if (t.getIcons()[index].icon == Icons.horizontal_rule) {
                 var proceed =
                     await widget.htmlToolbarOptions.onButtonPressed?.call(
-                      ButtonType.hr,
-                      null,
-                      null,
-                    ) ??
-                    true;
+                          ButtonType.hr,
+                          null,
+                          null,
+                        ) ??
+                        true;
                 if (proceed) {
                   widget.controller.insertHtml('<hr/>');
                 }
@@ -3112,11 +3094,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.fullscreen) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.fullscreen,
-                        _miscSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.fullscreen,
+                            _miscSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.setFullScreen();
                     updateStatus();
@@ -3125,11 +3107,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.code) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.codeview,
-                        _miscSelected[index],
-                        updateStatus,
-                      ) ??
-                      true;
+                            ButtonType.codeview,
+                            _miscSelected[index],
+                            updateStatus,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.toggleCodeView();
                     updateStatus();
@@ -3138,11 +3120,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.undo) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.undo,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.undo,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.undo();
                   }
@@ -3150,11 +3132,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.redo) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.redo,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.redo,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     widget.controller.redo();
                   }
@@ -3162,18 +3144,19 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons1()[index].icon == Icons.help_outline) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.help,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.help,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     await showDialog(
                       context: context,
                       builder: (BuildContext context) {
                         return PointerInterceptor(
                           child: StatefulBuilder(
-                            builder: (BuildContext context, StateSetter setState) {
+                            builder:
+                                (BuildContext context, StateSetter setState) {
                               return AlertDialog(
                                 title: Text('Help'),
                                 scrollable: true,
@@ -3482,11 +3465,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons2()[index].icon == Icons.copy) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.copy,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.copy,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     var data = await widget.controller.getText();
                     await Clipboard.setData(ClipboardData(text: data));
@@ -3495,11 +3478,11 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                 if (t.getIcons2()[index].icon == Icons.paste) {
                   var proceed =
                       await widget.htmlToolbarOptions.onButtonPressed?.call(
-                        ButtonType.paste,
-                        null,
-                        null,
-                      ) ??
-                      true;
+                            ButtonType.paste,
+                            null,
+                            null,
+                          ) ??
+                          true;
                   if (proceed) {
                     var data = await Clipboard.getData(Clipboard.kTextPlain);
                     if (data != null) {
@@ -3519,11 +3502,9 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
     if (widget.htmlToolbarOptions.customToolbarInsertionIndices.isNotEmpty &&
         widget.htmlToolbarOptions.customToolbarInsertionIndices.length ==
             widget.htmlToolbarOptions.customToolbarButtons.length) {
-      for (
-        var i = 0;
-        i < widget.htmlToolbarOptions.customToolbarInsertionIndices.length;
-        i++
-      ) {
+      for (var i = 0;
+          i < widget.htmlToolbarOptions.customToolbarInsertionIndices.length;
+          i++) {
         if (widget.htmlToolbarOptions.customToolbarInsertionIndices[i] >
             toolbarChildren.length) {
           toolbarChildren.insert(
