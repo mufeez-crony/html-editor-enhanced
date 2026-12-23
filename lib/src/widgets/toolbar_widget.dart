@@ -1042,28 +1042,48 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
         }
         if (t.fontSizeCustom) {
           toolbarChildren.add(
-            SizedBox(
-              width: 100,
-              height: 40,
-              child: TextField(
-                controller: fontCont,
-                onSubmitted: (val) {
-                  postMessage(json.encode({
-                    'type': 'toIframe: setFontSize',
-                    'view': widget.controller.viewId,
-                    'size': val,
-                  }));
-                  widget.controller.evaluateJavascriptWeb("refocusCaret");
-                  /*                  html.window.parent!.postMessage(
-                    json.encode({'type': 'toIframe: setFontSize',
+            Builder(builder: (context) {
+              const double radius = 8;
+              var theme = Theme.of(context);
+              var color = theme.colorScheme.outline;
+              var focusColor = theme.colorScheme.primary;
+              return Container(
+                width: 100,
+                alignment: Alignment.center,
+                // height: 40,
+                child: TextField(
+                  controller: fontCont,
+                  onTap: () {
+                    fontCont.selection = TextSelection(
+                      baseOffset: 0,
+                      extentOffset: fontCont.text.length,
+                    );
+                  },
+                  decoration: InputDecoration(
+                      isDense: true,
+                      isCollapsed: true,
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(radius),
+                          borderSide: BorderSide(width: 1, color: color)),
+                      enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(radius),
+                          borderSide: BorderSide(width: 1, color: color)),
+                      focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(radius),
+                          borderSide: BorderSide(width: 1, color: focusColor)),
+                      contentPadding: EdgeInsetsGeometry.symmetric(
+                          horizontal: 10, vertical: 10)),
+                  onSubmitted: (val) {
+                    postMessage(json.encode({
+                      'type': 'toIframe: setFontSize',
                       'view': widget.controller.viewId,
-                      'size': val}),
-                    '*',
-                  );
-                 */
-                },
-              ),
-            ),
+                      'size': val,
+                    }));
+                    widget.controller.evaluateJavascriptWeb("refocusCaret");
+                  },
+                ),
+              );
+            }),
           );
         }
       }
