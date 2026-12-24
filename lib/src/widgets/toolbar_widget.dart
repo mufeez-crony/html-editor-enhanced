@@ -1059,6 +1059,10 @@ class ToolbarWidgetState extends State<ToolbarWidget> {
                       extentOffset: fontCont.text.length,
                     );
                   },
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
                   decoration: InputDecoration(
                       isDense: true,
                       isCollapsed: true,
